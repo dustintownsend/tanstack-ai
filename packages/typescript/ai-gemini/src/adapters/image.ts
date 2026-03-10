@@ -2,7 +2,7 @@ import { BaseImageAdapter } from '@tanstack/ai/adapters'
 import {
   createGeminiClient,
   generateId,
-  getGeminiApiKeyFromEnv,
+  getGeminiConfigFromEnv,
 } from '../utils'
 import {
   parseNativeImageSize,
@@ -258,8 +258,8 @@ export function createGeminiImage<TModel extends GeminiImageModel>(
  */
 export function geminiImage<TModel extends GeminiImageModel>(
   model: TModel,
-  config?: Omit<GeminiImageConfig, 'apiKey'>,
+  config?: Partial<GeminiImageConfig>,
 ): GeminiImageAdapter<TModel> {
-  const apiKey = getGeminiApiKeyFromEnv()
-  return createGeminiImage(model, apiKey, config)
+  const envConfig = getGeminiConfigFromEnv()
+  return new GeminiImageAdapter({ ...envConfig, ...config }, model)
 }

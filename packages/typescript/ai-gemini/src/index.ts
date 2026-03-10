@@ -51,6 +51,13 @@ export {
   type GeminiTTSProviderOptions,
 } from './adapters/tts'
 
+// Client utilities
+export {
+  getGeminiConfigFromEnv,
+  getGeminiApiKeyFromEnv,
+  type GeminiClientConfig,
+} from './utils'
+
 // Re-export models from model-meta for convenience
 export { GEMINI_MODELS } from './model-meta'
 export { GEMINI_MODELS as GeminiTextModels } from './model-meta'

@@ -53,7 +53,7 @@ vi.mock('@google/genai', async () => {
 const createTextAdapter = () =>
   new GeminiTextAdapter({ apiKey: 'test-key' }, 'gemini-2.5-pro')
 const createSummarizeAdapter = () =>
-  new GeminiSummarizeAdapter('test-key', 'gemini-2.0-flash')
+  new GeminiSummarizeAdapter({ apiKey: 'test-key' }, 'gemini-2.0-flash')
 
 const weatherTool: Tool = {
   name: 'lookup_weather',

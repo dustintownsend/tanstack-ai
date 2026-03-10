@@ -2,7 +2,7 @@ import { FinishReason } from '@google/genai'
 import {
   createGeminiClient,
   generateId,
-  getGeminiApiKeyFromEnv,
+  getGeminiConfigFromEnv,
 } from '../utils'
 import type { GoogleGenAI } from '@google/genai'
 import type { GeminiClientConfig } from '../utils'
@@ -224,7 +224,7 @@ export function createGeminiSummarize<TModel extends GeminiSummarizeModel>(
   model: TModel,
   config?: Omit<GeminiSummarizeConfig, 'apiKey'>,
 ): GeminiSummarizeAdapter<TModel> {
-  return new GeminiSummarizeAdapter({ ...config, apiKey }, model)
+  return new GeminiSummarizeAdapter({ apiKey, ...config }, model)
 }
 
 /**
@@ -232,8 +232,8 @@ export function createGeminiSummarize<TModel extends GeminiSummarizeModel>(
  */
 export function geminiSummarize<TModel extends GeminiSummarizeModel>(
   model: TModel,
-  config?: Omit<GeminiSummarizeConfig, 'apiKey'>,
+  config?: Partial<GeminiSummarizeConfig>,
 ): GeminiSummarizeAdapter<TModel> {
-  const apiKey = getGeminiApiKeyFromEnv()
-  return new GeminiSummarizeAdapter({ ...config, apiKey }, model)
+  const envConfig = getGeminiConfigFromEnv()
+  return new GeminiSummarizeAdapter({ ...envConfig, ...config }, model)
 }

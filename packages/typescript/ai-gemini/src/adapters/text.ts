@@ -4,7 +4,7 @@ import { convertToolsToProviderFormat } from '../tools/tool-converter'
 import {
   createGeminiClient,
   generateId,
-  getGeminiApiKeyFromEnv,
+  getGeminiConfigFromEnv,
 } from '../utils'
 import type {
   GEMINI_MODELS,
@@ -695,17 +695,22 @@ export function createGeminiChat<TModel extends (typeof GEMINI_MODELS)[number]>(
 }
 
 /**
- * Creates a Gemini text adapter with automatic API key detection.
- * Type resolution happens here at the call site.
+ * Creates a Gemini text adapter with automatic environment detection.
+ *
+ * Supports both Gemini Developer API and Vertex AI authentication:
+ * - Set `GOOGLE_API_KEY` or `GEMINI_API_KEY` for Gemini API
+ * - Set `GOOGLE_GENAI_USE_VERTEXAI=true` + `GOOGLE_CLOUD_PROJECT` for Vertex AI
+ *
+ * Explicit config overrides environment detection.
  */
 export function geminiText<TModel extends (typeof GEMINI_MODELS)[number]>(
   model: TModel,
-  config?: Omit<GeminiTextConfig, 'apiKey'>,
+  config?: Partial<GeminiTextConfig>,
 ): GeminiTextAdapter<
   TModel,
   ResolveProviderOptions<TModel>,
   ResolveInputModalities<TModel>
 > {
-  const apiKey = getGeminiApiKeyFromEnv()
-  return createGeminiChat(model, apiKey, config)
+  const envConfig = getGeminiConfigFromEnv()
+  return new GeminiTextAdapter({ ...envConfig, ...config }, model)
 }

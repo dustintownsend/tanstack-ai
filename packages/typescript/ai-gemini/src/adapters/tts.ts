@@ -2,7 +2,7 @@ import { BaseTTSAdapter } from '@tanstack/ai/adapters'
 import {
   createGeminiClient,
   generateId,
-  getGeminiApiKeyFromEnv,
+  getGeminiConfigFromEnv,
 } from '../utils'
 import type { GEMINI_TTS_MODELS, GeminiTTSVoice } from '../model-meta'
 import type { TTSOptions, TTSResult } from '@tanstack/ai'
@@ -216,8 +216,8 @@ export function createGeminiSpeech<TModel extends GeminiTTSModel>(
  */
 export function geminiSpeech<TModel extends GeminiTTSModel>(
   model: TModel,
-  config?: Omit<GeminiTTSConfig, 'apiKey'>,
+  config?: Partial<GeminiTTSConfig>,
 ): GeminiTTSAdapter<TModel> {
-  const apiKey = getGeminiApiKeyFromEnv()
-  return createGeminiSpeech(model, apiKey, config)
+  const envConfig = getGeminiConfigFromEnv()
+  return new GeminiTTSAdapter({ ...envConfig, ...config }, model)
 }
